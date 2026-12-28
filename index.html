@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08162b"><title>VOCHOS CHILANGOS · DERBY LOKO</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071322;font-family:Arial,Helvetica,sans-serif;color:white}
+#wrap{height:100%;width:100%;display:flex;align-items:center;justify-content:center}
+#screen{position:relative;width:min(100vw,150vh);aspect-ratio:3/2;background:url('inicio_vochos_chilangos.png') center/100% 100% no-repeat;overflow:hidden;box-shadow:0 0 35px #0009}
+/* Zonas táctiles alineadas con la imagen maestra 1536 × 1024 */
+.tap{position:absolute;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:18px}
+#inscripciones{left:22.1%;top:49.8%;width:19.4%;height:8.3%}#jugar{left:43.3%;top:49.8%;width:18.7%;height:8.3%}#opciones{left:63.4%;top:49.8%;width:15.3%;height:8.3%}#salir{left:81.3%;top:49.8%;width:15.1%;height:8.3%}
+#comenzar{left:31.5%;top:74.3%;width:36.8%;height:9.7%;z-index:5}
+.fields{position:absolute;z-index:4;left:6.8%;right:2.8%;top:62.1%;height:10.8%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;column-gap:3.0%;row-gap:6%;pointer-events:none}
+.field{width:100%;height:100%;min-width:0;border:0;outline:0;border-radius:30px;background:#f7f8fc;color:#17202a;font-size:clamp(8px,1.2vw,17px);font-weight:700;padding:0 5%;pointer-events:auto;text-align:left}
+.field::placeholder{color:#39414a;opacity:.8;font-style:italic;font-weight:500}
+/* orden visual de las casillas: 1/2, 3/4, 5/6, 7/8, 9/10 */
+#p1{grid-column:1;grid-row:1}#p2{grid-column:1;grid-row:2}#p3{grid-column:2;grid-row:1}#p4{grid-column:2;grid-row:2}#p5{grid-column:3;grid-row:1}#p6{grid-column:3;grid-row:2}#p7{grid-column:4;grid-row:1}#p8{grid-column:4;grid-row:2}#p9{grid-column:5;grid-row:1}#p10{grid-column:5;grid-row:2}
+#hint{position:absolute;z-index:8;left:50%;top:58%;transform:translateX(-50%);background:#07172de8;border:2px solid #ffda58;border-radius:14px;padding:9px 15px;font-size:clamp(10px,1.25vw,16px);font-weight:800;display:none;white-space:nowrap}
+#race{display:none;position:absolute;inset:0;z-index:10;background:linear-gradient(#1689bb 0 24%,#347b43 24% 42%,#242d3c 42% 100%)}
+#race:before{content:'🏁  DERBY LOKO · VOCHOS CHILANGOS  🏁';position:absolute;top:5%;left:0;right:0;text-align:center;font-weight:1000;font-size:clamp(16px,3vw,42px);text-shadow:3px 4px #641c21}
+#lanes{position:absolute;left:4%;right:4%;top:22%;bottom:8%;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px}
+.lane{height:8%;min-height:24px;border-bottom:2px dashed #fff8;position:relative}
+.vocho{position:absolute;left:0;top:-14px;width:clamp(48px,7vw,105px);height:clamp(24px,3.6vw,52px);border:3px solid #111;border-radius:55% 50% 38% 40%;background:linear-gradient(#9ee7ff,var(--c) 45%,#123);box-shadow:inset 0 4px 5px #fff9;animation:run var(--t) cubic-bezier(.1,.65,.2,1) forwards}
+.vocho:before{content:'';position:absolute;left:27%;top:-30%;width:42%;height:52%;border:2px solid #111;border-radius:60% 60% 15% 15%;background:linear-gradient(130deg,#e5fbff,#4b92ad)}
+.vocho:after{content:attr(data-name);position:absolute;left:0;top:-22px;white-space:nowrap;font-size:clamp(9px,1vw,14px);font-weight:900;text-shadow:1px 2px #000}
+@keyframes run{to{left:calc(100% - clamp(48px,7vw,105px))}}
+#finishline{position:absolute;right:4%;top:20%;bottom:7%;width:8px;background:repeating-linear-gradient(to bottom,#fff 0 12px,#111 12px 24px)}
+#result{display:none;position:absolute;inset:0;z-index:12;background:#06152beF;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:3%}#result h2{color:#ffe45f;font-size:clamp(28px,6vw,80px);text-shadow:3px 4px #9c2222;margin:1%}#result p{font-size:clamp(18px,3vw,34px);font-weight:900}#again{border:3px solid #ffe45f;border-radius:40px;padding:1.3em 2.5em;background:linear-gradient(#26d85d,#087a34);color:white;font-weight:1000;font-size:clamp(14px,2vw,24px)}
+#portrait{display:none;position:fixed;inset:0;z-index:30;background:#071322;color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:20px;font-weight:800}
+@media(orientation:portrait){#portrait{display:flex}}
+@media(prefers-reduced-motion:reduce){.vocho{animation-duration:1ms!important}}
+</style></head>
+<body><div id="wrap"><main id="screen" aria-label="Pantalla de inicio Vochos Chilangos">
+<button class="tap" id="inscripciones" aria-label="Inscripciones"></button><button class="tap" id="jugar" aria-label="Jugar"></button><button class="tap" id="opciones" aria-label="Opciones"></button><button class="tap" id="salir" aria-label="Salir"></button>
+<div class="fields" id="fields"></div><button class="tap" id="comenzar" aria-label="Comienza la carrera"></button><div id="hint"></div>
+<section id="race"><div id="lanes"></div><div id="finishline"></div></section><section id="result"><div style="font-size:clamp(42px,8vw,100px)">🏆</div><h2>¡TENEMOS GANADOR!</h2><p id="winner"></p><button id="again">OTRA CARRERA</button></section>
+</main></div><div id="portrait">🏁<br><br>Gira tu teléfono o tablet a posición horizontal para disfrutar el circuito completo.<br><br>🏎️</div>
+<script>
+const colors=['#1679d1','#d92d3b','#f0c52c','#268c59','#7e4dc2','#e87922','#15a9a4','#e45091','#24a5d5','#a5a5a5'];
+const fields=document.getElementById('fields');
+for(let i=1;i<=10;i++){const input=document.createElement('input');input.className='field';input.id='p'+i;input.maxLength=18;input.autocomplete='off';input.placeholder='Escribe un nombre...';input.setAttribute('aria-label','Participante '+i);fields.append(input)}
+const $=id=>document.getElementById(id);const entrants=()=>Array.from({length:10},(_,i)=>({name:$('p'+(i+1)).value.trim(),color:colors[i]})).filter(x=>x.name);
+function message(s){$('hint').textContent=s;$('hint').style.display='block';clearTimeout(message.timer);message.timer=setTimeout(()=>$('hint').style.display='none',2600)}
+function focusFirst(){const empty=Array.from(fields.querySelectorAll('input')).find(x=>!x.value.trim());(empty||$('p1')).focus();message('Inscripción: escribe entre 2 y 10 participantes.');}
+$('inscripciones').onclick=focusFirst;$('jugar').onclick=()=>{if(entrants().length<2){focusFirst();return}startRace()};
+$('comenzar').onclick=()=>{if(entrants().length<2){message('¡Faltan participantes! El mínimo es 2.');focusFirst();return}startRace()};
+$('opciones').onclick=()=>message('Opciones: próximamente podrás ajustar sonido e idioma.');
+$('salir').onclick=()=>message('¡Gracias por correr con Creaciones AMADOR!');
+function startRace(){const list=entrants();if(list.length<2)return;const lanes=$('lanes');lanes.innerHTML='';$('result').style.display='none';$('race').style.display='block';list.forEach((x,i)=>{const lane=document.createElement('div');lane.className='lane';const car=document.createElement('div');car.className='vocho';car.style.setProperty('--c',x.color);car.style.setProperty('--t',(4+Math.random()*2.5)+'s');car.dataset.name=x.name;lane.append(car);lanes.append(lane)});const winner=list[Math.floor(Math.random()*list.length)];setTimeout(()=>{$('winner').textContent='🏁 '+winner.name+' — ¡FELICIDADES!';$('result').style.display='flex'},6800)}
+$('again').onclick=()=>location.reload();
+</script></body></html>
